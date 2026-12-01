@@ -1,0 +1,11 @@
+.vagrant/
+*.vdi
+*.vmdk
+*.vbox
+*.vbox-prev
+*.box
+*.log
+private_key
+vagrant_recovery*
+.ssh/
+~$*
