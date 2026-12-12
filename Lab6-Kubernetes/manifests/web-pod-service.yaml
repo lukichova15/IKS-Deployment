@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-12-12T20:51:58Z"
+  labels:
+    run: web-pod
+  name: web-pod
+  namespace: default
+  resourceVersion: "1680"
+  uid: 880d1827-cfe2-4f76-a9fa-50ed4ad5df9f
+spec:
+  clusterIP: 10.104.59.212
+  clusterIPs:
+  - 10.104.59.212
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 30152
+    port: 80
+    protocol: TCP
+    targetPort: 80
+  selector:
+    run: web-pod
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  APP_MESSAGE: Hello from Kubernetes ConfigMap!
+kind: ConfigMap
+metadata:
+  creationTimestamp: "2026-12-12T21:10:43Z"
+  name: flask-config
+  namespace: default
+  resourceVersion: "2777"
+  uid: 7e7a1d0d-737b-4e43-b491-ef0d468e9f90
