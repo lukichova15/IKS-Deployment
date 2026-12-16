@@ -1,0 +1,13 @@
+---
+- name: List files on all machines
+  hosts: all
+
+  tasks:
+    - name: List directory contents
+      ansible.builtin.command: ls
+      register: result
+      changed_when: false
+
+    - name: Show result
+      ansible.builtin.debug:
+        var: result.stdout_lines

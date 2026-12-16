@@ -1,0 +1,6 @@
+---
+- name: Deploy Apache web servers
+  import_playbook: playbooks/webserver.yml
+
+- name: Deploy Nginx load balancer
+  import_playbook: playbooks/loadbalancer.yml

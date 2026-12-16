@@ -1,0 +1,36 @@
+---
+- name: Configure Apache web servers
+  hosts: webserver
+  become: true
+
+  tasks:
+    - name: Install Apache
+      ansible.builtin.apt:
+        name: apache2
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Start and enable Apache
+      ansible.builtin.service:
+        name: apache2
+        state: started
+        enabled: true
+
+    - name: Create web page
+      ansible.builtin.copy:
+        content: |
+          <html>
+          <body>
+          <h1>Hello from Server {{ '1' if inventory_hostname == 'app01' else '2' }}</h1>
+          </body>
+          </html>
+        dest: /var/www/html/index.html
+        mode: '0644'
+      notify: Restart Apache
+
+  handlers:
+    - name: Restart Apache
+      ansible.builtin.service:
+        name: apache2
+        state: restarted

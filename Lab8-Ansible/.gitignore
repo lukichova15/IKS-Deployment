@@ -1,0 +1,10 @@
+.vagrant/
+.ssh/
+*.pem
+*.key
+*.retry
+*.log
+.env
+ansible_lab
+ansible_lab.pub
+__pycache__/
